@@ -1,0 +1,8 @@
+{
+  "configs": [
+    {"name": "Account A", "start": 50000, "limit": 1800, "daily": 750, "size": 1, "mode": "static"},
+    {"name": "Account B", "start": 50000, "limit": 1800, "daily": 750, "size": 1, "mode": "eod"},
+    {"name": "Account C", "start": 50000, "limit": 1800, "daily": 750, "size": 1, "mode": "locked"}
+  ],
+  "model": {"kind":"mc", "days":30, "draws":5000, "seed":42, "rate":52, "win":300, "loss":250}
+}
