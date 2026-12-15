@@ -1,0 +1,10 @@
+# Never commit local reports or account data by default
+*.csv
+*.json
+!examples/daily.csv
+!examples/config.json
+*.zip
+.env*
+node_modules/
+.DS_Store
+Thumbs.db

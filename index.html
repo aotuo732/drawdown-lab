@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Drawdown Lab · 多账户回撤模拟</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#234feb"/><path d="M7 11L15 19L20 14L27 21M8 24H26" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Drawdown Lab</div>
+<span class="status" data-t="本地计算|Runs locally"></span>
+<button id="lang" class="quiet">English</button>
+</div></header>
+<main class="wrap">
+<div class="title"><div><h1 data-t="多账户回撤模拟|Multi-account drawdown"></h1><p data-t="同一组每日净盈亏，对比不同规则下的账户表现。|Compare account rules against the same sequence of daily net P&amp;L."></p></div>
+<div class="actions"><button id="reset" data-t="恢复示例|Reset example"></button><button id="export"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2V12M5 8L9 12L13 8M2 12V16H16V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="导出报告|Export report"></span></button></div></div>
+<div class="layout">
+<aside>
+<section>
+<div class="heading"><h2 data-t="盈亏设置|Daily P&amp;L"></h2><small>USD</small></div>
+<div class="seg"><button id="mc" data-t="随机模拟|Simulation"></button><button id="csv" data-t="历史回放|CSV replay"></button></div>
+<div id="settings" class="fields"></div>
+<div id="history" hidden>
+<label><span data-t="每日净盈亏，每行一个数值|Daily net P&amp;L, one number per line"></span><textarea id="pnl" rows="6" spellcheck="false"></textarea></label>
+<div class="actions"><button id="import" data-t="导入 CSV|Load CSV"></button><button id="sample" class="link" data-t="下载样例|Get sample"></button></div>
+<input id="file" hidden type="file" accept=".csv,.txt,text/plain,text/csv">
+<p data-t="可带 pnl 表头，最多 10,000 行。请先扣除手续费。|Optional pnl header, up to 10,000 rows. Include costs in each value."></p>
+</div>
+</section>
+<section>
+<div class="heading"><h2 data-t="账户规则|Account rules"></h2><button class="link" id="add" data-t="＋ 添加|＋ Add"></button></div>
+<div id="accounts"></div>
+<p data-t="日亏损限额填 0 可关闭。盈亏倍数只作用于每日净盈亏。|Set the daily limit to 0 to disable it. Size multiplies daily net P&amp;L only."></p>
+</section>
+<div id="error" role="alert" hidden></div>
+<button class="primary" id="run"></button>
+</aside>
+<div class="results">
+<div class="summary" aria-live="polite"><h2 data-t="模拟结果|Results"></h2><span id="meta"></span></div>
+<div id="stale" role="status" hidden data-t="参数已修改，以下仍是上次结果。请重新运行。|Inputs changed. Run again to update these results."></div>
+<div class="kpis" id="kpis"></div>
+<section class="chart">
+<div class="heading"><h2 data-t="单条路径回放|Path inspector"></h2><select id="scenario" aria-label="Path"></select></div>
+<div class="legend"><span id="lineName"></span><span data-t="回撤底线|Drawdown floor"></span><span id="hit"></span></div>
+<div id="plot"></div>
+<div class="chartdata" id="chartdata"></div>
+<input id="cursor" aria-label="Day" type="range" min="0" max="1" value="1">
+<div class="footnote"><span id="explain"></span><button id="trace" class="link" data-t="导出路径 CSV|Path CSV"></button></div>
+</section>
+<section>
+<div class="heading"><h2 data-t="账户对比|Account comparison"></h2><small data-t="点选账户查看路径|Select an account to inspect"></small></div>
+<div class="scroll"><table><thead><tr><th data-t="账户 / 规则|Account / rule"></th><th id="metric"></th><th data-t="回撤 / 日亏 / 同时|Floor / daily / both"></th><th data-t="终值中位数|Median end"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p data-t="同一天触及两条限制时只计入“同时”。触限后该账户停止，余额冻结至期末。|Same-day double hits count only under both. Each account freezes at its first breach."></p>
+</section>
+<section>
+<div class="heading"><h2 data-t="同一路径内触限的账户数|Accounts breached per path"></h2></div>
+<div id="bars"></div>
+</section>
+</div>
+</div>
+<footer><details><summary data-t="规则、计算方法与局限|Rules, method and limitations"></summary><div id="notes"></div></details>
+<p data-t="仅供情景分析。示例为虚构数据，不对应任何机构规则。未模拟盘中浮亏、出金或盈利目标。|For scenario analysis only. Synthetic examples. No firm presets, intraday marks, payouts or profit targets."></p>
+</footer>
+<noscript>Please enable JavaScript to run Drawdown Lab.</noscript>
+</main>
+</body>
+</html>
